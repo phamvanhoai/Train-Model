@@ -1,8 +1,8 @@
 # SecuraAI trained detection models — experimental model card
 
-Trạng thái tài liệu: cập nhật ngày 2026-11-10. Các mục v1–v6 bên dưới là lịch sử thí nghiệm,
-không phải mô tả duy nhất của artifact mới nhất. Candidate temporal mới nhất hiện là
-`securaai-temporal-1m5m15m60m-lab-candidate-v8`.
+Trạng thái tài liệu: cập nhật ngày 2026-12-21. Các mục v1–v6 bên dưới là lịch sử thí nghiệm.
+Candidate temporal mới nhất là `securaai-temporal-open-windows-apt-candidate-v9`, nhưng chưa vượt
+promotion gate; `securaai-temporal-1m5m15m60m-lab-candidate-v8` vẫn là fallback.
 
 ## Intended use
 
@@ -268,6 +268,23 @@ accuracy**. They do not prove performance on unseen organizations, arbitrary Waz
 ransomware, Linux or general network attacks. Candidate v8 requires the Backend to provide correct
 past-only 1/5/15/60-minute context. It is not approved as standalone evidence for automatic alert
 creation.
+
+## Temporal candidate v9 — Windows-APT open-data extension (2026-12-21)
+
+Candidate v9 is stored in `artifacts-temporal-open-v9/` with model version
+`securaai-temporal-open-windows-apt-candidate-v9`. It retains all three controlled origins from v8
+and adds 5,940 rows from 29 complete Windows-APT 2025 v4 sessions. The public dataset provenance,
+DOI, license, included-file SHA-256 values, collection-date split and label caveat are locked in
+`model_metadata.json`.
+
+To protect v8 behavior, v9 remains in the Bagging family and is selected only if explicit promotion
+gates pass. The selected configuration uses 100 trees and `max_samples=1.0`; the locked threshold is
+`0.29365`. Controlled Test remained TN 4,404 / FP 0 / FN 0 / TP 1,061 (F2 1.0). The held-out
+Windows-APT date Test was TN 1,946 / FP 1 / FN 7 / TP 2, giving F2 0.2564 and Recall 0.2222.
+
+The open-data gate therefore failed and metadata records `promotion.eligible=false`. V9 does not
+replace v8 and must not be presented as production-ready. The low open Test recall is evidence of
+temporal/domain shift across collection dates despite high aggregate accuracy.
 
 ## RADAR family-held-out and SILRAD transfer findings (2026-11-03)
 

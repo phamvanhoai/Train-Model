@@ -66,7 +66,7 @@ Các artifact này là thử nghiệm nghiên cứu; không mặc nhiên là mod
 
 ### 3. Candidate temporal 1/5/15/60 phút
 
-Candidate mới nhất được tạo bởi `scripts/train_temporal_candidate.py`:
+Candidate v8 đang được giữ làm fallback được tạo bởi `scripts/train_temporal_candidate.py`:
 
 - Model version: `securaai-temporal-1m5m15m60m-lab-candidate-v8`.
 - Model được chọn trên Validation: `Bagging`.
@@ -147,7 +147,7 @@ Kết quả được ghi vào:
 
 Lưu ý: `scripts/export_selected_model.py` export lại Soft Voting từ bộ notebook baseline. Script này **không export candidate temporal v8**.
 
-## Chạy candidate temporal mới nhất
+## Chạy candidate temporal v8 đang giữ làm fallback
 
 Script dùng các đường dẫn dữ liệu cố định trong project:
 
@@ -169,6 +169,28 @@ Output:
 artifacts-temporal-1m5m15m60m-candidate/model.joblib
 artifacts-temporal-1m5m15m60m-candidate/model_metadata.json
 ```
+
+## Chạy candidate temporal v9 có open dataset
+
+V9 giữ nguyên ba nguồn controlled của v8 và bổ sung một tập con theo session của
+**Windows-APT 2025 v4** (DOI `10.17632/b8fmtzvpy8.4`, CC BY 4.0). Windows-APT được chia
+theo ngày thu thập, session được ngắt khi không hoạt động 30 phút, và chỉ lấy trọn session
+để không làm sai context 1/5/15/60 phút.
+
+```powershell
+.venv\Scripts\python.exe scripts\train_temporal_open_candidate.py
+```
+
+Output được ghi riêng, không ghi đè v8:
+
+```text
+artifacts-temporal-open-v9/model.joblib
+artifacts-temporal-open-v9/model_metadata.json
+```
+
+Candidate hiện tại giữ nguyên F2 `1.0` trên controlled Test nhưng chỉ đạt F2 `0.2564`
+và Recall `0.2222` trên Windows-APT Test theo ngày chưa thấy. Vì không vượt promotion gate,
+metadata đặt `promotion.eligible=false`; v8 vẫn là fallback và v9 không được tự động triển khai.
 
 ## Chạy API
 
@@ -233,7 +255,8 @@ Giá trị trên chỉ minh họa cấu trúc response, không phải kết qu�
 | Thư mục | Mục đích | Trạng thái |
 |---|---|---|
 | `artifacts/` | Baseline theo từng event, Soft Voting v1 | Artifact mặc định của API nếu không đặt biến môi trường |
-| `artifacts-temporal-1m5m15m60m-candidate/` | Candidate temporal v8, Bagging | Candidate mới nhất; controlled-lab only |
+| `artifacts-temporal-1m5m15m60m-candidate/` | Candidate temporal v8, Bagging | Fallback hiện tại; controlled-lab only |
+| `artifacts-temporal-open-v9/` | Candidate temporal v9, Bagging + Windows-APT 2025 v4 | Experimental; không đủ promotion gate, chưa thay v8 |
 | `artifacts-temporal-candidate/` | Candidate temporal v6 | Kết quả lịch sử |
 | `artifacts-temporal-multiwindow-candidate/` | Candidate temporal v7 | Kết quả lịch sử |
 | `artifacts-combined-candidate/`, `artifacts-radar-*` | Thử nghiệm combined/transfer | Không mặc nhiên được triển khai |

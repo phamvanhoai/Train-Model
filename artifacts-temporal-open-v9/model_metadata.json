@@ -1,0 +1,368 @@
+{
+  "modelVersion": "securaai-temporal-open-windows-apt-candidate-v9",
+  "status": "EXPERIMENTAL_OPEN_DATASET_CANDIDATE",
+  "replacesV8": false,
+  "fallbackModelVersion": "securaai-temporal-1m5m15m60m-lab-candidate-v8",
+  "selectedModel": "bagging",
+  "lockedThreshold": 0.2936500000000069,
+  "escalationThreshold": 0.2936500000000069,
+  "labels": {
+    "0": "BENIGN",
+    "1": "MALICIOUS_APT"
+  },
+  "scoreSemantics": "experimental temporal classifier score; not calibrated attack probability",
+  "features": [
+    "event_family_name",
+    "event_type_name",
+    "hour",
+    "is_after_hours",
+    "is_weekend",
+    "source_ip_private",
+    "destination_ip_private",
+    "destination_port",
+    "events_1m",
+    "failures_1m",
+    "events_5m",
+    "failed_logins_5m",
+    "access_denials_5m",
+    "vpn_failures_5m",
+    "distinct_accounts_5m",
+    "distinct_source_ips_5m",
+    "success_after_failure_5m",
+    "seconds_since_previous",
+    "events_15m",
+    "failures_15m",
+    "events_60m",
+    "failures_60m"
+  ],
+  "operationalGates": {},
+  "datasetProvenance": {
+    "controlled": [
+      {
+        "origin": "SYNTHETIC_SCENARIO",
+        "path": "data\\securaai_scenarios\\securaai_scenarios.csv",
+        "rows": 24842
+      },
+      {
+        "origin": "CONTROLLED_REAL_WINDOWS_LAB",
+        "path": "data\\real_windows_auth_lab\\real_windows_auth_v1.csv",
+        "rows": 133
+      },
+      {
+        "origin": "CONTROLLED_MULTIWINDOW_SCENARIO",
+        "path": "data\\securaai_scenarios\\securaai_multiwindow_scenarios.csv",
+        "rows": 2181
+      }
+    ],
+    "windowsApt2025": {
+      "source": "Windows-APT 2025",
+      "version": "v4",
+      "doi": "10.17632/b8fmtzvpy8.4",
+      "license": "CC BY 4.0",
+      "discovered_files": [
+        "01-03-December.csv",
+        "03-04-December.csv",
+        "04-07-December.csv",
+        "07-10-December.csv",
+        "10-December-P2.csv",
+        "11-12-December.csv",
+        "11-16-November.csv",
+        "22-December.csv",
+        "23-30-November.csv",
+        "28-October-01-November.csv"
+      ],
+      "included_files": [
+        "01-03-December.csv",
+        "03-04-December.csv",
+        "04-07-December.csv",
+        "07-10-December.csv",
+        "10-December-P2.csv",
+        "11-12-December.csv",
+        "11-16-November.csv",
+        "22-December.csv",
+        "23-30-November.csv",
+        "28-October-01-November.csv"
+      ],
+      "unreadable_files": [],
+      "sha256": {
+        "01-03-December.csv": "1da71220fd233a053ae9629b32142aa7c7bd9f28bfa057decae776a87c23cc82",
+        "03-04-December.csv": "91d005371ccce593a61c15dbde1a6780bfadaa5564304f3a20b8733d850b8d35",
+        "04-07-December.csv": "dc5bab6434b7ff0c329f7f4baaff99d2d52b967cc138a332db7e518e66a12db9",
+        "07-10-December.csv": "f7ceb72aa4728620970fe3781ce7de948ae2f20576b0aa4f4600f27a5369b325",
+        "10-December-P2.csv": "847d58c19fc46680007ab26dd8de31ebe0ebe1fc12de37b149c1ea9d40ffeaa1",
+        "11-12-December.csv": "f20c7ebfd1a02025d0b59f435174590133949e228c9cfb43fb04d2591ca98324",
+        "11-16-November.csv": "7be42cc28018b095ce121d1c7479f69c025ee33b8a20fc3a89bf1a6e519685eb",
+        "22-December.csv": "71e975fcc53276ce8e3d311d47176407044c1d19320b3ccb4061f359e17cc6b6",
+        "23-30-November.csv": "1ff4ba90457024fe61e1416da8c755d53bd23a9937a3d75b80d44f7122d57373",
+        "28-October-01-November.csv": "d63e3b95988a2940af87f01d05b064a6516687144de51398d4493eceb70a82c3"
+      },
+      "raw_rows": 60365,
+      "selected_rows": 5940,
+      "label_counts": {
+        "BENIGN": 3899,
+        "MALICIOUS_APT": 2041
+      },
+      "split_counts": {
+        "VALIDATION": 1997,
+        "TRAIN": 1987,
+        "TEST": 1956
+      },
+      "collection_dates": {
+        "TEST": "2024-12-11",
+        "TRAIN": "2024-12-02,2024-12-03,2024-12-04,2024-12-05",
+        "VALIDATION": "2024-12-06,2024-12-07,2024-12-08,2024-12-10"
+      }
+    },
+    "labelCaveat": "Windows-APT labels are derived from published MITRE/Wazuh metadata and are experimental ground truth."
+  },
+  "splitRows": {
+    "TRAIN": 18359,
+    "VALIDATION": 7316,
+    "TEST": 7421
+  },
+  "validation": {
+    "threshold": 0.2936500000000069,
+    "accuracy": 0.9934390377255331,
+    "precision": 0.9867054424594931,
+    "recall": 0.9933082392304475,
+    "f1": 0.9899958315964985,
+    "f2": 0.9919806198312588,
+    "falsePositiveRate": 0.00649746192893401,
+    "confusionMatrix": {
+      "tn": 4893,
+      "fp": 32,
+      "fn": 16,
+      "tp": 2375
+    },
+    "byScope": {
+      "controlled": {
+        "rows": 5319,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "f2": 1.0,
+        "falsePositiveRate": 0.0,
+        "confusionMatrix": {
+          "tn": 4223,
+          "fp": 0,
+          "fn": 0,
+          "tp": 1096
+        }
+      },
+      "windowsAptOpen": {
+        "rows": 1997,
+        "accuracy": 0.9759639459188784,
+        "precision": 0.9755911517925248,
+        "recall": 0.9876447876447877,
+        "f1": 0.9815809669992326,
+        "f2": 0.9852102911723926,
+        "falsePositiveRate": 0.045584045584045586,
+        "confusionMatrix": {
+          "tn": 670,
+          "fp": 32,
+          "fn": 16,
+          "tp": 1279
+        }
+      }
+    }
+  },
+  "allValidationCandidates": {
+    "bagging": {
+      "threshold": 0.2936500000000069,
+      "accuracy": 0.9934390377255331,
+      "precision": 0.9867054424594931,
+      "recall": 0.9933082392304475,
+      "f1": 0.9899958315964985,
+      "f2": 0.9919806198312588,
+      "falsePositiveRate": 0.00649746192893401,
+      "confusionMatrix": {
+        "tn": 4893,
+        "fp": 32,
+        "fn": 16,
+        "tp": 2375
+      },
+      "byScope": {
+        "controlled": {
+          "rows": 5319,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "f2": 1.0,
+          "falsePositiveRate": 0.0,
+          "confusionMatrix": {
+            "tn": 4223,
+            "fp": 0,
+            "fn": 0,
+            "tp": 1096
+          }
+        },
+        "windowsAptOpen": {
+          "rows": 1997,
+          "accuracy": 0.9759639459188784,
+          "precision": 0.9755911517925248,
+          "recall": 0.9876447876447877,
+          "f1": 0.9815809669992326,
+          "f2": 0.9852102911723926,
+          "falsePositiveRate": 0.045584045584045586,
+          "confusionMatrix": {
+            "tn": 670,
+            "fp": 32,
+            "fn": 16,
+            "tp": 1279
+          }
+        }
+      }
+    }
+  },
+  "trainCrossValidation": {
+    "method": "StratifiedGroupKFold",
+    "folds": 5,
+    "group": "scenario_id",
+    "selectionMetric": "F2 with controlled/open worst-scope protection",
+    "candidatePolicy": "Bagging-only v8-compatible extension",
+    "candidates": {
+      "bagging": {
+        "bestParams": {
+          "model__max_samples": 1.0,
+          "model__n_estimators": 100
+        },
+        "meanTrainF2": 0.9999603798515503,
+        "meanCvF2": 0.9675780516978882,
+        "stdCvF2": 0.03731880630258833
+      }
+    }
+  },
+  "test": {
+    "accuracy": 0.9989219781700579,
+    "precision": 0.9990601503759399,
+    "recall": 0.9934579439252337,
+    "f1": 0.9962511715089035,
+    "f2": 0.9945733532934131,
+    "falsePositiveRate": 0.0001574555188159345,
+    "confusionMatrix": {
+      "tn": 6350,
+      "fp": 1,
+      "fn": 7,
+      "tp": 1063
+    }
+  },
+  "testByScope": {
+    "controlled": {
+      "rows": 5465,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "f2": 1.0,
+      "falsePositiveRate": 0.0,
+      "confusionMatrix": {
+        "tn": 4404,
+        "fp": 0,
+        "fn": 0,
+        "tp": 1061
+      }
+    },
+    "windowsAptOpen": {
+      "rows": 1956,
+      "accuracy": 0.9959100204498977,
+      "precision": 0.6666666666666666,
+      "recall": 0.2222222222222222,
+      "f1": 0.3333333333333333,
+      "f2": 0.2564102564102564,
+      "falsePositiveRate": 0.0005136106831022085,
+      "confusionMatrix": {
+        "tn": 1946,
+        "fp": 1,
+        "fn": 7,
+        "tp": 2
+      }
+    }
+  },
+  "testByOrigin": {
+    "CONTROLLED_MULTIWINDOW_SCENARIO": {
+      "rows": 450,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "f2": 1.0,
+      "falsePositiveRate": 0.0,
+      "confusionMatrix": {
+        "tn": 263,
+        "fp": 0,
+        "fn": 0,
+        "tp": 187
+      }
+    },
+    "CONTROLLED_REAL_WINDOWS_LAB": {
+      "rows": 25,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "f2": 1.0,
+      "falsePositiveRate": 0.0,
+      "confusionMatrix": {
+        "tn": 17,
+        "fp": 0,
+        "fn": 0,
+        "tp": 8
+      }
+    },
+    "SYNTHETIC_SCENARIO": {
+      "rows": 4990,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "f2": 1.0,
+      "falsePositiveRate": 0.0,
+      "confusionMatrix": {
+        "tn": 4124,
+        "fp": 0,
+        "fn": 0,
+        "tp": 866
+      }
+    },
+    "WINDOWS_APT_2025_OPEN": {
+      "rows": 1956,
+      "accuracy": 0.9959100204498977,
+      "precision": 0.6666666666666666,
+      "recall": 0.2222222222222222,
+      "f1": 0.3333333333333333,
+      "f2": 0.2564102564102564,
+      "falsePositiveRate": 0.0005136106831022085,
+      "confusionMatrix": {
+        "tn": 1946,
+        "fp": 1,
+        "fn": 7,
+        "tp": 2
+      }
+    }
+  },
+  "promotion": {
+    "eligible": false,
+    "gates": {
+      "controlledF2AtLeast": 0.99,
+      "controlledRecallAtLeast": 0.98,
+      "controlledFalsePositiveRateAtMost": 0.05,
+      "windowsAptOpenF2AtLeast": 0.7
+    },
+    "checks": {
+      "controlledF2": true,
+      "controlledRecall": true,
+      "controlledFalsePositiveRate": true,
+      "windowsAptOpenF2": false
+    },
+    "policy": "Keep v8 active unless every gate passes and deployment is explicitly changed."
+  },
+  "limitations": [
+    "v9 remains experimental and does not overwrite v8",
+    "Windows-APT MITRE/Wazuh tags are experimental labels, not independent analyst ground truth",
+    "endpoint events expand the training domain beyond the three original temporal families",
+    "unreadable antivirus-blocked source files are disclosed in datasetProvenance",
+    "scores are not calibrated attack probabilities"
+  ]
+}
