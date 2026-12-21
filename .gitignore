@@ -9,6 +9,10 @@ artifacts*/
 artifacts-temporal-1m5m15m60m-candidate/*
 !artifacts-temporal-1m5m15m60m-candidate/model.joblib
 !artifacts-temporal-1m5m15m60m-candidate/model_metadata.json
+!artifacts-temporal-open-v9/
+artifacts-temporal-open-v9/*
+!artifacts-temporal-open-v9/model.joblib
+!artifacts-temporal-open-v9/model_metadata.json
 reports*/
 .env
 .idea/
